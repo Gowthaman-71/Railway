@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Timetable Display System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Railway Timetable</h1>
+            <div class="nav-controls">
+                <button id="themeToggle" class="theme-btn">Dark Mode</button>
+                <button id="refreshBtn" class="refresh-btn">Refresh</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <!-- Live Clock -->
+            <div class="clock-container">
+                <div class="clock" id="liveClock">
+                    <div class="time" id="time"></div>
+                    <div class="date" id="date"></div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">TOTAL</div>
+                    <div class="stat-content">
+                        <h3 id="totalTrains">0</h3>
+                        <p>Total Trains Today</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">ON-TIME</div>
+                    <div class="stat-content">
+                        <h3 id="onTimeTrains">0</h3>
+                        <p>On-Time Trains</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">DELAYED</div>
+                    <div class="stat-content">
+                        <h3 id="delayedTrains">0</h3>
+                        <p>Delayed Trains</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Section -->
+            <div class="notifications-panel">
+                <h3>Live Notifications</h3>
+                <div id="notificationsList" class="notifications-list">
+                    <!-- Notifications will be dynamically added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Trains Table Section -->
+        <section id="trainsTable" class="section">
+            <div class="section-header">
+                <h2>All Trains</h2>
+                <button class="btn-primary" id="addTrainBtn">Add Train</button>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="filters-panel">
+                <div class="filter-group">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by train name or number...">
+                </div>
+                <div class="filter-group">
+                    <select id="sourceFilter" class="filter-select">
+                        <option value="">All Sources</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="destinationFilter" class="filter-select">
+                        <option value="">All Destinations</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <input type="time" id="timeRangeStart" class="filter-time">
+                    <span>to</span>
+                    <input type="time" id="timeRangeEnd" class="filter-time">
+                </div>
+                <button class="btn-secondary" id="clearFiltersBtn">Clear Filters</button>
+            </div>
+
+            <!-- Table View -->
+            <div class="table-container">
+                <table class="trains-table" id="trainsTableElement">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable(0)">Train No.</th>
+                            <th onclick="sortTable(1)">Train Name</th>
+                            <th onclick="sortTable(2)">Source</th>
+                            <th onclick="sortTable(3)">Destination</th>
+                            <th onclick="sortTable(4)">Departure</th>
+                            <th onclick="sortTable(5)">Arrival</th>
+                            <th onclick="sortTable(6)">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trainsTableBody">
+                        <!-- Table rows will be dynamically added here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Admin Panel Section -->
+        <section id="adminPanel" class="section">
+            <div class="section-header">
+                <h2>Admin Panel</h2>
+            </div>
+
+            <div class="admin-form-container">
+                <form id="trainForm" class="admin-form">
+                    <h3 id="formTitle">Add New Train</h3>
+                    
+                    <div class="form-group">
+                        <label for="trainNumber">Train Number *</label>
+                        <input type="text" id="trainNumber" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trainName">Train Name *</label>
+                        <input type="text" id="trainName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="source">Source Station *</label>
+                        <input type="text" id="source" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destination">Destination Station *</label>
+                        <input type="text" id="destination" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="departureTime">Departure Time *</label>
+                            <input type="time" id="departureTime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="arrivalTime">Arrival Time *</label>
+                            <input type="time" id="arrivalTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="On-Time">On-Time</option>
+                            <option value="Delayed">Delayed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="delayMinutes">Delay (minutes)</label>
+                        <input type="number" id="delayMinutes" min="0" value="0">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Save Train</button>
+                        <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+        <button class="tab-btn active" data-section="dashboard">Dashboard</button>
+        <button class="tab-btn" data-section="trainsTable">Trains</button>
+        <button class="tab-btn" data-section="adminPanel">Admin</button>
+    </div>
+
+    <!-- Train Details Modal -->
+    <div id="trainDetailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTrainName">Train Details</h2>
+            <div id="modalContent">
+                <!-- Details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
